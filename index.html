@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#090e14">
-<title>APEX — Corsa Mobile</title>
+<title>APEX Nightfall — Corsa Mobile</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -29,9 +29,11 @@
 <h1>APEX<span></span></h1>
 <div class="car"><button id="prev" aria-label="Предыдущий автомобиль"><svg><use href="#next"/></svg></button><strong id="model"></strong><button id="nextCar" aria-label="Следующий автомобиль"><svg><use href="#next"/></svg></button></div>
 <div id="spec"></div>
+<button id="radio"><span>♫</span><b></b></button>
 </section>
 <footer><div class="options">
 <button id="track"><small><svg><use href="#route"/></svg>Трасса</small><b></b></button>
+<button id="weather"><small><svg viewBox="0 0 24 24"><path d="M22 14A10 10 0 0 1 10 2a10 10 0 1 0 12 12Z"/></svg>Свет</small><b></b></button>
 <button id="trafficMode"><small><svg><use href="#traffic"/></svg>Трафик</small><b></b></button>
 <button id="box"><small><svg><use href="#gear"/></svg>Коробка</small><b></b></button>
 <button id="mode"><small><svg><use href="#flag"/></svg>Режим</small><b></b></button>
@@ -39,6 +41,8 @@
 <button id="start" class="primary" disabled>Загрузка</button></footer>
 </main>
 <div id="drive" hidden>
+<div id="look" aria-label="Осмотреть салон"></div>
+<button id="cruise" aria-label="Круиз-контроль">SET</button>
 <button id="pause" class="round" aria-label="Пауза">Ⅱ</button>
 <div id="steer" aria-label="Руль"><div></div></div>
 <button id="down" class="shift" aria-label="Передача вниз">−</button><button id="up" class="shift" aria-label="Передача вверх">+</button>
@@ -47,11 +51,15 @@
 <div id="overlay" hidden><section>
 <div class="eyebrow"><em></em>APEX &nbsp; / &nbsp; CORSA MOBILE</div>
 <h2 id="title"></h2><p id="results"></p>
+<div class="more"><button id="clean"></button><button id="music"></button></div>
 <div id="pauseOptions"><button id="density"></button><button class="sound round" aria-label="Звук"><svg><use href="#volume"/></svg></button><button class="full round" aria-label="Полный экран"><svg><use href="#expand"/></svg></button></div>
 <button class="primary" id="resume">Продолжить</button>
 <button id="reset">Заново</button><button id="home">В меню</button>
 </section></div>
 <div id="turn">↻<b>Поверни телефон горизонтально</b></div>
+<script src="materials.js"></script>
+<script src="meshes.js"></script>
+<script src="interior.js"></script>
 <script src="road.js"></script>
 <script src="audio.js"></script>
 <script src="simulation.js"></script>

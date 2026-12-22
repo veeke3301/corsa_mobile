@@ -31,7 +31,7 @@ h1 span{display:inline-block;width:.13em;height:.13em;background:var(--accent);m
 footer{bottom:max(6vh,env(safe-area-inset-bottom));gap:var(--gap);height:calc(7.7 * var(--u))}
 .options,.primary{height:100%;border-radius:calc(.85 * var(--u))}
 .options{flex:1;background:linear-gradient(120deg,#1b252ed9,#0d141dc9);backdrop-filter:blur(18px);border:1px solid #ffffff33;display:flex;align-items:center}
-.options button{width:25%;flex-direction:column;align-items:start;padding-left:1.9vw;height:100%;font-size:1.47vw;position:relative;gap:.43em}
+.options button{width:20%;flex-direction:column;align-items:start;padding-left:1.45vw;height:100%;font-size:1.32vw;position:relative;gap:.43em}
 .options button+button:before{content:'';height:55%;width:1px;position:absolute;left:0;background:#ffffff30}
 .options small{display:flex;align-items:center;gap:.75em;text-transform:uppercase;color:#b9c3cf;font-size:max(9px,.86vw);font-weight:600;letter-spacing:.14em}
 .options svg{color:#ff7745}
@@ -64,3 +64,27 @@ h2{font-size:10vh;margin:3vh 0;text-transform:uppercase;transform-origin:center}
 
 :root.gt{--cover:url(assets/blue.webp)}
 #density:disabled{opacity:.55;cursor:default}
+
+#radio{background:#0b141f99;border:1px solid #ffffff37;border-radius:99px;margin-top:3vh;font-size:max(10px,1vw);padding:.56em 1.15em;color:#e5e8eb}
+#radio span{color:#ff6724;font-size:1.3em}
+#look{position:absolute;inset:0 0 0 0;cursor:grab}
+#look:active{cursor:grabbing}
+#cruise{position:absolute;right:4.8%;top:25%;padding:.55em 1.17em;border-radius:40px;border:1px solid #ffffff70;font-weight:bold;font-size:max(10px,1vw);background:#040b168a}
+#cruise.on{background:#0a524dcc;color:#8effea;border-color:#76ffdd}
+#drive .shift{background:#0b121e75}
+#drive .pedal{background-color:#0a111a60;box-shadow:inset 0 0 16px #a0bfe326}
+#drive .pedal.active{background-color:#ff531884}
+#drive #steer{background-color:#0b121e33}
+#drive.clean #steer,#drive.clean .shift,#drive.clean .pedal,#drive.clean #pause,#drive.clean #cruise{opacity:.23}
+#drive.clean .active,#drive.clean #steer:active,#drive.clean #cruise.on{opacity:.72}
+.more{display:flex;align-items:center;justify-content:center;gap:3vw}
+.more button{font-size:max(11px,2.7vh);color:#e9e9ee;padding:1vh 1.4vw;border-radius:6px;border:1px solid #ffffff44}
+#pauseOptions{margin:2.5vh auto}
+#resume{margin:2vh auto}
+#menu .hero{top:48%}
+#menu .options b{white-space:nowrap}
+#menu .options small{font-size:max(8px,.86vw)}
+@media(max-aspect-ratio: 16/10) and (orientation:landscape){
+ #menu{background-position:0 0,0 0,60% center}
+ .options b{font-size:1.46vw}
+}

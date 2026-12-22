@@ -11,5 +11,5 @@ const html=src('index.html')
   .replace('<link rel="stylesheet" href="style.css">',()=>'<style>'+css+'</style>')
   .replace('</head>',()=>'<script>window.APEX_ASSETS='+JSON.stringify(assets)+'</script></head>')
   .replace(/<script src="([\w.]+)"><\/script>/g,(_,file)=>'<script>\n'+src(file)+'\n</script>');
-fs.writeFileSync(process.argv[2]||'APEX.html',html);
+fs.writeFileSync(process.argv[2]||'APEX-Nightfall.html',html);
 console.log('APEX offline build, '+Buffer.byteLength(html)+' bytes');

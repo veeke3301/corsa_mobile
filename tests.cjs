@@ -41,3 +41,49 @@ for(const track of [0,1])for(const car of [0,1]){
   run(r,o,.8,{...gas,steer:-1});assert.ok(r.x<x0);
 }
 console.log('Simulation tests passed');
+vm.runInContext(['meshes.js','interior.js'].map(source).join('\n'),env);
+for(let m=0;m<4;m++){
+  const near=env.vehicleMesh(m,false),far=env.vehicleMesh(m,true);
+  for(const s of [near,far]){
+    assert.equal(s.length%30,0);assert(s.every(Number.isFinite));
+    const zs=s.filter((v,k)=>k%10===2);
+    assert(Math.max(...zs)-Math.min(...zs)>4.5);
+  }
+  assert(far.length<near.length);
+}
+for(const gt of [0,1]){
+  const mesh=env.interiorMesh(gt);
+  assert(mesh.every(Number.isFinite));
+  const zs=mesh.filter((v,k)=>k%10===2);
+  assert(Math.max(...zs)-Math.min(...zs)>.7);
+}
+const opt={track:0,car:0,mode:0,weather:0,trafficMode:0,box:0};
+const free={gas:false,steer:0,brake:false};
+const session=initRun(opt);
+run(session,opt,6);
+env.cruise(session);
+const start=session.v;
+run(session,opt,3,{...free,look:1,nod:.3});
+assert.ok(Math.abs(start-session.v)<1.2 && session.look>.99);
+run(session,opt,1,{...free,brake:true});
+assert.ok(!session.cruise && session.look<.01);
+const stop=weather=>{
+  const o={...opt,weather},g=initRun(o);
+  g.v=25;g.gear=2;g.started=true;
+  run(g,o,6,{...free,brake:true});
+  assert.equal(g.v,0);return g.z;
+};
+assert.ok(stop(2)>stop(0)*1.24);
+const dense={...opt,trafficMode:2,weather:2};
+const moving=initRun(dense);
+let indicated=0,moved=0;
+for(let i=0;i<2300;i++){
+  advance(moving,dense,gas,.01,silent);
+  for(const car of moving.cars){
+    if(car.signal)indicated++;
+    if(Math.abs(car.x-car.lane)>.7)moved++;
+    assert.ok(Math.abs(car.x)<3.8);
+  }
+}
+assert.ok(indicated>0&&moved>0);
+console.log('Mesh, lane change, free-look, cruise and wet braking tests passed');
