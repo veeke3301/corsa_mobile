@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#090e14">
+<title>APEX — Corsa Mobile</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="send" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M21.8 3.2 18.5 21c-.1.7-.9 1.1-1.6.6l-6-4.7-3.1 3-.5-5.3L18 5.9 5.2 13.4.7 12c-.8-.3-.8-1 0-1.3L20.5 2c1-.4 1.6.1 1.3 1.2"/></symbol>
+<symbol id="volume" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="route" viewBox="0 0 24 24"><path d="M8 3 2 21M16 3l6 18M12 3v3m0 4v3m0 4v4"/></symbol>
+<symbol id="gear" viewBox="0 0 24 24"><path d="M4 4v16m8-16v16m8-16v8H4"/></symbol>
+<symbol id="traffic" viewBox="0 0 24 24"><path d="M2 18v-6l3-7h14l3 7v6H2Zm0-6h20M6 15h1m10 0h1M4 18v2m16-2v2"/></symbol>
+<symbol id="flag" viewBox="0 0 24 24"><path d="M4 22V3q4-2 8 0t8 0v11q-4 2-8 0t-8 0"/></symbol>
+</defs></svg>
+<canvas id="world"></canvas><canvas id="cabin"></canvas>
+<main id="menu">
+<header><div class="brand"><svg viewBox="0 0 54 28"><path fill="#ff591e" d="M0 27 15 1h8L8 27zm12 0L27 1h8L20 27zm12 0L39 1h15L39 27z"/></svg>CORSA <i>MOBILE</i></div>
+<a href="https://t.me/+EKJbblEFO5RkODE6" target="_blank" rel="noopener noreferrer"><svg><use href="#send"/></svg> Канал автора</a>
+<button class="sound round" aria-label="Звук"><svg><use href="#volume"/></svg></button>
+<button class="full round" aria-label="Полный экран"><svg><use href="#expand"/></svg></button></header>
+<section class="hero">
+<div class="eyebrow"><em></em><span id="region">ТОКИО &nbsp; / &nbsp; 18:42</span></div>
+<h1>APEX<span></span></h1>
+<div class="car"><button id="prev" aria-label="Предыдущий автомобиль"><svg><use href="#next"/></svg></button><strong id="model"></strong><button id="nextCar" aria-label="Следующий автомобиль"><svg><use href="#next"/></svg></button></div>
+<div id="spec"></div>
+</section>
+<footer><div class="options">
+<button id="track"><small><svg><use href="#route"/></svg>Трасса</small><b></b></button>
+<button id="trafficMode"><small><svg><use href="#traffic"/></svg>Трафик</small><b></b></button>
+<button id="box"><small><svg><use href="#gear"/></svg>Коробка</small><b></b></button>
+<button id="mode"><small><svg><use href="#flag"/></svg>Режим</small><b></b></button>
+</div>
+<button id="start" class="primary" disabled>Загрузка</button></footer>
+</main>
+<div id="drive" hidden>
+<button id="pause" class="round" aria-label="Пауза">Ⅱ</button>
+<div id="steer" aria-label="Руль"><div></div></div>
+<button id="down" class="shift" aria-label="Передача вниз">−</button><button id="up" class="shift" aria-label="Передача вверх">+</button>
+<button id="brake" class="pedal" aria-label="Тормоз"></button><button id="gas" class="pedal" aria-label="Газ"></button>
+</div>
+<div id="overlay" hidden><section>
+<div class="eyebrow"><em></em>APEX &nbsp; / &nbsp; CORSA MOBILE</div>
+<h2 id="title"></h2><p id="results"></p>
+<div id="pauseOptions"><button id="density"></button><button class="sound round" aria-label="Звук"><svg><use href="#volume"/></svg></button><button class="full round" aria-label="Полный экран"><svg><use href="#expand"/></svg></button></div>
+<button class="primary" id="resume">Продолжить</button>
+<button id="reset">Заново</button><button id="home">В меню</button>
+</section></div>
+<div id="turn">↻<b>Поверни телефон горизонтально</b></div>
+<script src="road.js"></script>
+<script src="audio.js"></script>
+<script src="simulation.js"></script>
+<script src="cockpit.js"></script>
+<script src="game.js"></script>
+</body></html>
